@@ -1,45 +1,24 @@
-// routes/index.js
+const express = require('express');
+const router = express.Router();
 
-const router = require('express').Router();
+// Import semua route
+const authRoutes = require('./authRoutes');
+const buyerRoutes = require('./buyerRoutes');
+const orderRoutes = require('./orderRoutes');
+const productRoutes = require('./productRoutes');
+const ratingRoutes = require('./ratingRoutes');
+const userRoutes = require('./userRoutes');
+const voucherRoutes = require('./voucherRoutes');
+const adminRoutes = require('./adminRoutes'); // pastikan file ini ada
 
-// router.use('/student', require('./student'));
-
-// router.use('/book', require('./book'));
-router.use('/user', require('./userRoutes.js'));
-router.use('/product', require('./productRoutes.js'));
-router.use('/order', require('./orderRoutes.js'));
-router.use('/buyers', require('./buyerRoutes.js'));
-router.use('/vouchers', require('./voucherRoutes.js'));
-router.use('/ratings', require('./ratingRoutes.js'));
-
-router.get('/', (req, res) => {
-  res.json({
-    message: 'Saya berhasil menginstall express!'
-  })
-});
-
-
-router.post('/', (req, res) => {
-  res.json({
-    message: 'Ini adalah halaman POST!'
-  })
-});
-
-router.put('/', (req, res) => {
-  res.json({
-    message: 'Ini adalah halaman PUT!'
-  })
-});
-
-router.delete('/', (req, res) => {
-  res.json({
-    message: 'Ini adalah halaman DELETE!'
-  })
-});
-
+// Gunakan route masing-masing path
+router.use('/auth', authRoutes);
+router.use('/buyer', buyerRoutes);
+router.use('/order', orderRoutes);
+router.use('/product', productRoutes);
+router.use('/rating', ratingRoutes);
+router.use('/user', userRoutes);
+router.use('/voucher', voucherRoutes);
+router.use('/admin', adminRoutes); // route admin lengkap
 
 module.exports = router;
-
-// npm install prisma
-// npm install @prisma/client
-// npx prisma init

@@ -1,5 +1,8 @@
-// Prisma schema
+// ==========================================================
+// PRISMA SCHEMA - DB TOKO ONLINE
+// ==========================================================
 
+// Generator dan koneksi database
 generator client {
   provider = "prisma-client-js"
 }
@@ -9,6 +12,9 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ==========================================================
+// MODEL USER → digunakan untuk login, auth, dan relasi ke Order
+// ==========================================================
 model User {
   id        Int         @id @default(autoincrement())
   email     String      @unique
@@ -18,6 +24,7 @@ model User {
   gender    GenderEnum?
   dob       DateTime
   address   String?     @db.Text
+  role      String      @default("user") // 🟢 Tambahan untuk auth & role-based access
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
 
@@ -25,10 +32,13 @@ model User {
   orders Order[]
 }
 
+// ==========================================================
+// MODEL BUYER → pelanggan yang melakukan pembelian
+// ==========================================================
 model Buyer {
   id              Int      @id @default(autoincrement())
   phone           String?
-  username        String?  
+  username        String?
   activation_code String?
   expired         DateTime
   createdAt       DateTime @default(now())
@@ -39,6 +49,9 @@ model Buyer {
   ratings Rating[]
 }
 
+// ==========================================================
+// MODEL VOUCHER → kupon diskon pembelian
+// ==========================================================
 model Voucher {
   id            Int      @id @default(autoincrement())
   name          String
@@ -50,6 +63,9 @@ model Voucher {
   updatedAt     DateTime @updatedAt
 }
 
+// ==========================================================
+// MODEL ORDER → transaksi pembelian
+// ==========================================================
 model Order {
   id         Int      @id @default(autoincrement())
   order_code String   @unique
@@ -70,6 +86,9 @@ model Order {
   ratings      Rating[]
 }
 
+// ==========================================================
+// MODEL DETAIL ORDER → item dalam setiap transaksi
+// ==========================================================
 model DetailOrder {
   id        Int      @id @default(autoincrement())
   price     Float    @db.Double
@@ -85,6 +104,9 @@ model DetailOrder {
   product Product @relation(fields: [product_id], references: [id])
 }
 
+// ==========================================================
+// MODEL PRODUCT → daftar produk yang dijual
+// ==========================================================
 model Product {
   id           Int              @id @default(autoincrement())
   product_code String           @unique
@@ -100,6 +122,9 @@ model Product {
   ratings      Rating[]
 }
 
+// ==========================================================
+// MODEL RATING → ulasan & penilaian produk oleh pembeli
+// ==========================================================
 model Rating {
   id        Int      @id @default(autoincrement())
   rating    Int      @db.TinyInt
@@ -116,6 +141,9 @@ model Rating {
   buyer   Buyer   @relation(fields: [buyer_id], references: [id])
 }
 
+// ==========================================================
+// ENUM GENDER DAN PRODUK
+// ==========================================================
 enum GenderEnum {
   MALE
   FEMALE
